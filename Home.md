@@ -1,4 +1,4 @@
-Welcome to the rtrlib wiki!
+Welcome to the RTRlib wiki!
 
 * [[Installation]]
 * [Usage of the RTRlib](https://rpki.realmv6.org/wiki/Usage)
