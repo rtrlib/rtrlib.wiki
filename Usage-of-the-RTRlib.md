@@ -40,8 +40,8 @@ Create a TCP Transport socket
 ```C
 tr_socket tr_tcp;
 tr_tcp_config config = {
-      "rpki.realmv6.org",
-      42420,
+      "rpki-validator.realmv6.org",
+      8282,
 };
 ```
 
