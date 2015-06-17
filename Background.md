@@ -3,6 +3,7 @@ RPKI-enabled routers do not store ROAs itself but only the validated content of 
 In combination with a ​[BGP prefix origin validation scheme](http://tools.ietf.org/html/rfc6811) a router is able to verify received BGP updates without suffering from cryptographic complexity.
 
 The RTRlib is a lightweight C library. It implements the RPKI/RTR protocol for the router end and the proposed prefix origin validation scheme. The RTRlib provides functions to establish a connection to a single or multiple trusted caches and to determine the validation state of a prefix/origin AS mapping.
+![](http://www.realmv6.org/rpki-rtr-overview.jpg)
 
 Other tools
 * There is a nice overview at ​[RIPE](https://www.ripe.net/manage-ips-and-asns/resource-management/certification/tools-and-resources). 
