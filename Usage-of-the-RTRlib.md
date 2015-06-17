@@ -13,7 +13,7 @@ Having a look into the source code of the rtrclient may help to understand and i
  * **Note:** This RTR cache service is only for testing purposes. You should not use it for production deployment.
 
 ## Connect to an RTR-Server
-* Start the rtrclient and connect to rpki.realmv6.org, for example: 
+* Start the rtrclient and connect to rpki-validator.realmv6.org, for example: 
 
   ```
 cd bin/
