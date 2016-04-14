@@ -6,16 +6,22 @@
 1. Make sure your code complies with [Kernel Coding Style](https://www.kernel.org/doc/Documentation/CodingStyle)
  1. You can check this by running `scripts/check-coding-style.sh <your file>`
 1. Submit a [pull request](https://help.github.com/articles/using-pull-requests)
+ 1. If necessary, squash unnecessary commits before submitting the PR.
  1. We use a Continuous Integration system, which is linked in Github. The results of the automatic tests are shown at the bottom of your pull request.
 1. Other RTRlib members will provide feedback
 1. Address the feedback
+  1. If necessary, squash unnecessary commits.
 1. You code is merged in RTRlib master branch
 
 ## Commit Messages
-Commit messages should follow the following structure
+Commit messages should follow the structure
 * First line: `modulename: brief description (max 72 chars)`
 * Second line: <blank>
 * Further lines: `More detailed description`
 
 The description should be written in imperative and not in the past tense (e.g., "Remove unnecessary includes from
-header file" instead of "Unnecessary includes from header file removed"). Please
+header file" instead of "Unnecessary includes from header file removed"). Please be precise in the detailed description. For an example of a nice commit message see https://github.com/rtrlib/rtrlib/commit/f79471e43aa3eee8772360300661f8ead21f15f2.
+
+General information about good commits is available here
+* http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
+* http://git-scm.com/book/ch5-2.html
