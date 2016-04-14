@@ -15,7 +15,7 @@
 Commit messages should follow the following structure
 * First line: `modulename: brief description (max 72 chars)`
 * Second line: <blank>
-* `More detailed description`
+* Further lines: `More detailed description`
 
 The description should be written in imperative and not in the past tense (e.g., "Remove unnecessary includes from
 header file" instead of "Unnecessary includes from header file removed"). Please
