@@ -1,5 +1,11 @@
+We are very much looking forward to your contribution to the RTRlib.
+Before you start, please consider the advice below. 
 
 ## Code Contributions
+If you intend to submit a major code contribution (e.g., new feature, extended modification of existing code), we highly encourage you to discuss this contribution with the RTRlib community using the Github Issue Tracker before you submit your pull request.
+
+In any case, proceed along the steps:
+
 1. Fork the RTRlib Git repository (if you haven't done this already)
 1. Create a branch
 1. Make commits (details see below)
@@ -11,12 +17,11 @@
 1. Other RTRlib members will provide feedback
 1. Address the feedback
   1. If necessary, squash unnecessary commits.
-1. You code is merged in RTRlib master branch
 
 ## Commit Messages
 Commit messages should follow the structure
-* First line: `modulename: brief description (max 72 chars)`
-* Second line: <blank>
+* First line: `modulename: brief description (max 50 chars)`
+* Second line: \<The second line is empty.\>
 * Further lines: `More detailed description`
 
 The description should be written in imperative and not in the past tense (e.g., "Remove unnecessary includes from
