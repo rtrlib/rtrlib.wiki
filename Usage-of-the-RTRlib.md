@@ -39,46 +39,42 @@ This will look like this:
 
 Create a TCP Transport socket
 ```C
-tr_socket tr_tcp;
-tr_tcp_config config = {
-      "rpki-validator.realmv6.org",
-      8282,
-};
-```
+struct tr_socket tr_tcp;
+char tcp_host[]	= "rpki-validator.realmv6.org";
+char tcp_port[]	= "8282";
 
-Configure a RTR socket and associate the transport with it 
-```C
-rtr_socket rtr;
-rtr.tr_socket = &tr_tcp;
+struct tr_tcp_config tcp_config = {
+    tcp_host,   //IP
+    tcp_port,   //Port
+    NULL        //Source address
+};
+tr_tcp_init(&tcp_config, &tr_tcp);
+
+struct rtr_socket rtr_tcp;
+rtr_tcp.tr_socket = &tr_tcp;
 ```
 
 Create a group of RTR-Servers with preference 1. In this case, it includes only one RTR-Server. 
 ```C
 rtr_mgr_group groups[1];
+groups[0].sockets = malloc(sizeof(struct rtr_socket*));
 groups[0].sockets_len = 1;
-groups[0].sockets = malloc(1 * sizeof(rtr_socket*));
-groups[0].sockets[0] = &rtr;
-groups[0].preference = 1;
+groups[0].sockets[0] = &rtr_tcp;
+groups[0].preference = 1; 
 ```
 
-Create a configuration for the RTR Connection Manager and associate groups of RTR-Servers with it. 
+Initialize the RTR Connection Manager with a configuration object, the group(s), number of groups, a refresh interval, an expiration interval, and retry interval, as well as callback functions. In this case, a refresh interval of 30 seconds, a 600s expiration timeout, and a 600s retry interval will be defined.
 ```C
-rtr_mgr_config conf;
-conf.groups = groups;
-conf.len = 1;
-```
-
-Initialize the RTR Connection Manager with a configuration object, a polling period, a cache timeout, and a callback function. In this case, a polling period of 240 seconds and a cache timeout of 520 seconds will be defined. 
-```C
-rtr_mgr_init(&conf, 240, 520, &update_cb);
+struct rtr_mgr_config *conf;
+int ret = rtr_mgr_init(&conf, groups, 1, 30, 600, 600, pfx_update_fp, spki_update_fp, status_fp, NULL);
 ```
 
 Start the RTR Connection Manager 
 ```C
-rtr_mgr_start(&conf);
+rtr_mgr_start(conf);
 ```
 
-As soon as an update has been received from the RTR-Server, the callbackk function will be invoked. In this example, "update_cb" will be invoked and prints the prefix, the min and max length, as well as the origin AS. 
+As soon as an update has been received from the RTR-Server, the callback function will be invoked. In this example, "update_cb" will be invoked and prints the prefix, the min and max length, as well as the origin AS. 
 ```C
 static void update_cb(struct pfx_table* p, const pfx_record rec, const bool added){
   char ip[INET6_ADDRSTRLEN];
@@ -93,15 +89,16 @@ static void update_cb(struct pfx_table* p, const pfx_record rec, const bool adde
 
 Validate the BGP-Router for 10.10.0.0/24 from the Origin AS 12345. 
 ```C
-ip_addr prefix;
-ip_str_to_addr("10.10.0.0", &prefix);
-pfxv_state result;
-rtr_mgr_validate(&conf, 12345, &prefix, 24, &result);
+struct lrtr_ip_addr pref;
+lrtr_ip_str_to_addr("10.10.0.0", &pref);
+enum pfxv_state result;
+const uint8_t mask = 24;
+rtr_mgr_validate(conf, 12345, &pref, mask, &result);
 ```
 
 Stop the RTR Connection Manager and release memory.
 ```C
-rtr_mgr_stop(&conf);
-rtr_mgr_free(&conf);
+rtr_mgr_stop(conf);
+rtr_mgr_free(conf);
 free(groups[0].sockets);
 ```
