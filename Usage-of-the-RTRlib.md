@@ -1,6 +1,6 @@
-The RTRlib package includes a very simple command line tool, the rtrclient. It connects to a single RTR-Server via TCP or SSH and prints validated prefix origin data to STDOUT. You can use this tool to get first experiences with the RPKI-RTR protocol. The tool is located at the bin/ directory.
+The RTRlib package includes a very simple command line tool, the rtrclient. It connects to a single RTR-Server via TCP or SSH and prints validated prefix origin data to STDOUT. You can use this tool to get first experiences with the RPKI-RTR protocol. The tool is located at the `tools/` directory.
 
-Having a look into the source code of the rtrclient may help to understand and integrate the RTRlib.
+Having a look into the source code of the `rtrclient` may help to understand and integrate the RTRlib.
 
 ## Choose an RTR-Server Implementation
 * Download and install one of the following open-source implementations:
@@ -13,20 +13,20 @@ Having a look into the source code of the rtrclient may help to understand and i
  * **Note:** This RTR cache service is only for testing purposes. You should not use it for production deployment.
 
 ## Connect to an RTR-Server
-* Start the rtrclient and connect to rpki-validator.realmv6.org, for example: 
-
-  ```
-cd bin/
- ./rtrclient tcp rpki-validator.realmv6.org 8282
+* Start the `rtrclient` and connect to `rpki-validator.realmv6.org`: 
 ```
-* The output shows validated prefix origin data received from the RTR-Server (i.e., data whithin ROAs that have been validated by the RTR-Server). In detail: 
- * Flag: "+" indicates an record annoucement, "-" a record withdrawal
+cd tools/
+./rtrclient tcp rpki-validator.realmv6.org 8282
+```
+
+* The output shows validated prefix origin data received from the RTR-Server (i.e., data within ROAs that have been validated by the RTR-Server). In detail: 
+ * Flag: "+" indicates an announcement record, "-" a withdrawal record
  * Prefix: The prefix within the ROA.
- * Prefix Length: The minimum and maximum prefix length.
+ * Prefix Length: The minimum and maximum prefix lengths.
  * ASN: The AS number of the autonomous system that is authorized to originate this prefix. 
 
- This may look like: 
- ```
+This will look like this: 
+```
  Prefix             Prefix Length            ASN
  + 12.0.0.0             8-9         7018
  + 78.192.0.0          10-10       12322
@@ -36,6 +36,7 @@ cd bin/
 ```
 
 ## Understanding the Code Behind
+
 Create a TCP Transport socket
 ```C
 tr_socket tr_tcp;
