@@ -3,7 +3,7 @@
 
 # RTR Connection Manager
 
-```c
+```C
 #include <stdio.h>
 #include <stdlib.h>
 #include "rtrlib/rtrlib.h"
@@ -109,12 +109,14 @@ int main(){
 ```C
 #include <stdlib.h>
 #include "rtrlib/transport/ssh/ssh_transport.h"
+
 int main(){
     struct tr_socket ssh_socket;
-    char ssh_host[]     = "123.231.123.221";
-    char ssh_user[]     = "rpki_user";
-    char ssh_hostkey[]  = "/etc/rpki-rtr/hostkey";
-    char ssh_privkey[]  = "/etc/rpki-rtr/client.priv";
+    char ssh_host[]    = "123.231.123.221";
+    char ssh_user[]    = "rpki_user";
+    char ssh_hostkey[] = "/etc/rpki-rtr/hostkey";
+    char ssh_privkey[] = "/etc/rpki-rtr/client.priv";
+
     struct tr_ssh_config config = {
         ssh_host,
         22,
@@ -123,6 +125,7 @@ int main(){
         ssh_hostkey,
         ssh_privkey,
     };
+
     tr_ssh_init(&config, &ssh_socket);
     tr_open(&ssh_socket);
     tr_close(&ssh_socket);
