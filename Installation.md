@@ -1,6 +1,6 @@
 ### 1. Requirements
 
-To build the RTRlib the [CMake](http://www.cmake.org/ ) build system must be installed. If you want to establish a connection to an RTR-Server over ssh, the [libssh 0.4.x](http://www.libssh.org/) library must also be installed. [Doxygen](http://www.doxygen.org/) (optional) is required to create the HTML documentation.
+To build the RTRlib the [CMake](http://www.cmake.org/ ) build system must be installed. If you want to establish a connection to an RTR-Server over ssh, the [libssh 0.5.x](http://www.libssh.org/) library must also be installed. [Doxygen](http://www.doxygen.org/) (optional) is required to create the HTML documentation.
 
 ### 2. Compilation
 
@@ -27,7 +27,7 @@ Run `make`
 
 ### 3. Installation
 
-To copy libraries and headers to system directories run (optional):
+To copy libraries and headers to system directories run (optional, typically requires `root` access):
 * `make install`
 
 ### 4. Linking to RTRlib
@@ -37,5 +37,5 @@ The name of the shared library is rtr. To link programs to the RTRlib pass gcc t
 
 ### 5. API Documentation
 
-The RTRlib includes a HTML documentation of the API. To build them, doxygen must be installed. The documentation will be located in the docs/ directory after you run
+The RTRlib includes a HTML documentation of the API. To build it, `doxygen` must be installed. The documentation will be located in the docs/ directory after you run
 * `make doc`
