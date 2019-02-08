@@ -10,13 +10,13 @@ In any case, proceed along the steps:
 1. Create a branch
 1. Make commits (details see below)
 1. Make sure your code complies with [Kernel Coding Style](https://www.kernel.org/doc/Documentation/CodingStyle)
- 1. You can check this by running `scripts/check-coding-style.sh <your file>`
+   * You can check this by running `scripts/check-coding-style.sh <your file>`
 1. Submit a [pull request](https://help.github.com/articles/using-pull-requests)
- 1. If necessary, squash unnecessary commits before submitting the PR.
- 1. We use a Continuous Integration system, which is linked in Github. The results of the automatic tests are shown at the bottom of your pull request.
+   * If necessary, squash unnecessary commits before submitting the PR.
+   * We use a Continuous Integration system, which is linked in Github. The results of the automatic tests are shown at the bottom of your pull request.
 1. Other RTRlib members will provide feedback
 1. Address the feedback
-  1. If necessary, squash unnecessary commits.
+   * If necessary, squash unnecessary commits.
 
 ## Commit Messages
 Commit messages should follow the structure
